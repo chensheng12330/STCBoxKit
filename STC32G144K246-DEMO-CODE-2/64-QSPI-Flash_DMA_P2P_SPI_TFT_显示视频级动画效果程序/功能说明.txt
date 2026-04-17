@@ -1,0 +1,38 @@
+/*************  功能说明    **************
+
+本例程基于STC32G144K246为主控芯片的实验箱进行编写测试。
+
+使用Keil C251编译器，Memory Model推荐设置XSmall模式，默认定义变量在edata，单时钟存取访问速度快。
+
+edata建议保留1K给堆栈使用，空间不够时可将大数组、不常用变量加xdata关键字定义到xdata空间。
+
+QSPI DMA + SPI DMA驱动液晶屏程序
+
+按住P3.3后上电，芯片进入FLASH下载模式，使用6.94P以后版本的ISP下载软件中的“串行Flash编程器”
+
+工具将多幅图片下载到实验箱的Flash中，然后重新上电（P3.3不要按），即可进入动画显示模式
+
+显示时QSPI 读取Flash图片数据，通过P2P DMA直接发送数据到SPI-LCD显示。
+
+QSPI读取Flash与LCD显示DMA的数据长度设置38400字节。
+
+SPI LCD 接口：
+sbit P_LCD_CLK  =   P2^5;    //D0    SPI or II2 的时钟脚
+sbit P_LCD_SDA  =   P2^3;    //D1    SPI or II2 的数据脚
+sbit P_LCD_RST  =   P2^4;    //RES   复位脚, 低电平复位
+sbit P_LCD_DC   =   P2^2;    //DC    数据或命令脚
+sbit P_LCD_CS   =   P2^6;    //CS    片选脚
+
+QSPI Flash 接口：
+sbit CS         =   P7^5;
+sbit SDI_IO0    =   P7^0;
+sbit SDO_IO1    =   P7^2;
+sbit SCK        =   P7^1;
+sbit WP_IO2     =   P7^3;
+sbit HLD_IO3    =   P7^4;
+
+下载时, 选择IRC频率 48MHz，主时钟使用 PLL 60MHz 时钟频率.
+
+本实验使用的1.3寸240*240的SPI接口彩屏
+
+******************************************/
